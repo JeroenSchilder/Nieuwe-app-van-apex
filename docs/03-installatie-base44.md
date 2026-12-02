@@ -23,6 +23,10 @@ Er worden geen nieuwe npm-packages gebruikt. Alles draait op wat Base44 standaar
 
 ---
 
+## Stand van zaken (2 december 2026)
+
+Geïnstalleerd in de Base44-app **APEX**, op de branch `leeromgeving` (testversie, nog niet live). Routes `/leren`, `/leren/coach` en `/leren/beheer` staan in `src/App.jsx`; links staan in het menu voor leden (Meer → Leeromgeving), coaches (Leeromgeving) en admins (Coaching inhoud). Let op: op een branch gelden de rechtenregels (RLS) en veldvergrendelingen pas na het samenvoegen met main.
+
 ## Route A: ik zet het er direct in (aanbevolen, 0 Base44-tokens)
 
 Base44 heeft een officiële MCP-koppeling waarmee een AI-agent rechtstreeks in de sandbox van je app schrijft. Dan kost het je geen Base44-credits.

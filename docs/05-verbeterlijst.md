@@ -28,7 +28,7 @@ Stand: 12 november 2026. De hele module is opnieuw nagelopen op fouten, beveilig
    - de vergrendelde velden op het account, en of Beheer → Leden ze daarna nog kan zetten;
    - de workflows (dagelijkse herinnering, controle na afmelding) en of ze de functies mogen aanroepen;
    - mail versturen, en het laden van lessen met een veldenlijst.
-2. **Wie mag de functies aanroepen?** `leer-herinneringen` en `leer-afmelding-check` moeten zonder ingelogde gebruiker werken, want de workflow roept ze aan. Controleer in Base44 of een buitenstaander ze dan ook kan aanroepen. Zo ja: een geheim toevoegen, zoals bij de Trainin-koppeling.
+2. ~~**Wie mag de functies aanroepen?**~~ Opgelost: Base44 roept workflow-functies aan als beheerder, dus `leer-herinneringen` en `leer-afmelding-check` vragen nu altijd een ingelogde admin.
 3. **Inhoud nalopen.** Per prioriteit in Beheer → Lessen & opdrachten → "Alleen nog controleren":
    - **18 lessen (prioriteit 1):** 17 teksten verwijzen naar een mail, de oude app of een oud pakket; 1 video noemt een lid bij naam.
    - **132 video's (prioriteit 2):** alleen een titel, geen samenvatting. Vimeo heeft er geen ondertitels van. Zet in Vimeo automatische ondertitels aan voor deze video's, dan maak ik de samenvattingen en transcripts.
