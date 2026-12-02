@@ -1,7 +1,7 @@
 // Controleert na elke nieuwe afmelding (workflow "Leeromgeving afmeldingen") of een lid vaker dan de drempel
 // heeft afgezegd binnen de ingestelde periode. Zo ja: bericht aan het lid en aan de trainer, per mail en
 // optioneel via WhatsApp (webhook naar bijv. Zapier/Make/Twilio). Instellingen: LeerInstelling key "afmeldingen".
-import { createClientFromRequest } from "npm:@base44/sdk";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.54";
 
 const DAY = 24 * 60 * 60 * 1000;
 const DEFAULTS = {
@@ -21,9 +21,10 @@ const uf = (u, k) => u?.[k] ?? u?.data?.[k];
 
 export default async function (req) {
   const base44 = createClientFromRequest(req);
-  let me = null;
-  try { me = await base44.auth.me(); } catch (_) { /* aanroep door de workflow */ }
-  if (me && me.role !== "admin") return Response.json({ error: "Alleen voor beheerders." }, { status: 403 });
+  // De workflow roept deze functie aan als beheerder; de URL zelf is openbaar, dus altijd inloggen vereisen.
+  const me = await base44.auth.me().catch(() => null);
+  if (!me) return Response.json({ error: "Niet ingelogd." }, { status: 401 });
+  if (me.role !== "admin") return Response.json({ error: "Alleen voor beheerders." }, { status: 403 });
   const { afmelding_id, dry_run } = await req.json().catch(() => ({}));
   if (!afmelding_id) return Response.json({ error: "afmelding_id ontbreekt" }, { status: 400 });
 
@@ -64,7 +65,7 @@ export default async function (req) {
 
   if (cfg.notify_member) {
     const body = fill(cfg.member_body, vars);
-    if (!dry) await base44.asServiceRole.integrations.Core.SendEmail({ to: a.member_email, subject: fill(cfg.member_subject, vars), body: html(body), from_name: cfg.from_name });
+    if (!dry) await base44.asServiceRole.integrations.Core.SendEmail({ to: a.member_email, subject: fill(cfg.member_subject, vars), body: html(body), from_name: cfg.from_name, category: "transactional" });
     sent.push("mail:lid");
     await whatsapp(uf(user, "apex_phone"), body, "lid");
   }
@@ -73,7 +74,7 @@ export default async function (req) {
     const to = String(cfg.trainer_emails || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (a.coach_email && !to.includes(a.coach_email)) to.push(a.coach_email);
     for (const t of to) {
-      if (!dry) await base44.asServiceRole.integrations.Core.SendEmail({ to: t, subject: fill(cfg.trainer_subject, vars), body: html(body), from_name: cfg.from_name });
+      if (!dry) await base44.asServiceRole.integrations.Core.SendEmail({ to: t, subject: fill(cfg.trainer_subject, vars), body: html(body), from_name: cfg.from_name, category: "transactional" });
       sent.push(`mail:${t}`);
     }
     await whatsapp(cfg.trainer_phone, body, "trainer");

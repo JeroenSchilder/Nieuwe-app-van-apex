@@ -2,7 +2,7 @@
 // apex_packages en apex_role zijn op de User-entiteit vergrendeld, zodat een lid zichzelf
 // geen extra toegang kan geven. Alleen een admin mag deze functie aanroepen; de functie
 // schrijft daarna met de service-role.
-import { createClientFromRequest } from "npm:@base44/sdk";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.54";
 
 const ALLOWED = ["apex_packages", "apex_role", "apex_coach_email", "apex_cohort", "apex_start_date", "apex_phone"];
 

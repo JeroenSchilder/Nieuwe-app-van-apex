@@ -3,7 +3,7 @@
 //   met de rechten van het lid, dus de RLS op LeerLes geldt);
 // - de prompt niet vanuit de browser te manipuleren is;
 // - er een daglimiet per lid is en elke vraag in LeerCoachVraag wordt gelogd.
-import { createClientFromRequest } from "npm:@base44/sdk";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.54";
 import { findLessons, lessonText } from "./zoeken.js";
 
 const DEFAULT_DAILY_LIMIT = 15;

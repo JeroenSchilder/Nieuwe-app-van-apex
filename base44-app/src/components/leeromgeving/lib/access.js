@@ -15,7 +15,8 @@ export function isAdmin(user) {
 }
 
 export function isCoach(user) {
-  return isAdmin(user) || userField(user, "apex_role") === "coach";
+  // In de APEX-app hebben coaches de rol "coach"; apex_role is een extra mogelijkheid per lid.
+  return isAdmin(user) || user?.role === "coach" || userField(user, "apex_role") === "coach";
 }
 
 export function userPackages(user) {

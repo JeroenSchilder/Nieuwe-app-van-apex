@@ -1,7 +1,7 @@
 // Ontvangt afmeldingen van buiten de app, bijvoorbeeld uit Trainin (via Zapier/Make of een webhook).
 // POST JSON: { "secret": "...", "email": "lid@...", "training": "Small group ma 19:00", "start": "2026-12-01T18:00:00Z", "cancelled_at": "..." }
 // Het geheim staat in Base44 → Secrets als AFMELDING_WEBHOOK_SECRET.
-import { createClientFromRequest } from "npm:@base44/sdk";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.54";
 import { secrets } from "base44:runtime";
 
 export default async function (req) {

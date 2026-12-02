@@ -4,7 +4,7 @@
 // 2. Agenda: de dag van tevoren een herinnering aan wie zich heeft aangemeld.
 // Instellingen staan in LeerInstelling (key "herinneringen") en zijn te wijzigen in Beheer → Herinneringen.
 // Aanroep met { dry_run: true } (alleen door een admin) laat zien wat er zou gebeuren, zonder te versturen.
-import { createClientFromRequest } from "npm:@base44/sdk";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.54";
 
 const DAY = 24 * 60 * 60 * 1000;
 const MAX = 5000;
@@ -24,9 +24,10 @@ const uf = (u, k) => u?.[k] ?? u?.data?.[k];
 
 export default async function (req) {
   const base44 = createClientFromRequest(req);
-  let me = null;
-  try { me = await base44.auth.me(); } catch (_) { /* aanroep door de workflow */ }
-  if (me && me.role !== "admin") return Response.json({ error: "Alleen voor beheerders." }, { status: 403 });
+  // De workflow roept deze functie aan als beheerder; de URL zelf is openbaar, dus altijd inloggen vereisen.
+  const me = await base44.auth.me().catch(() => null);
+  if (!me) return Response.json({ error: "Niet ingelogd." }, { status: 401 });
+  if (me.role !== "admin") return Response.json({ error: "Alleen voor beheerders." }, { status: 403 });
   let args = {};
   try { args = await req.json(); } catch (_) { /* geen body */ }
 
@@ -39,7 +40,7 @@ export default async function (req) {
 
   const send = async (to, subject, body) => {
     if (dry) return;
-    await base44.asServiceRole.integrations.Core.SendEmail({ to, subject, body: html(body), from_name: cfg.from_name });
+    await base44.asServiceRole.integrations.Core.SendEmail({ to, subject, body: html(body), from_name: cfg.from_name, category: "transactional" });
   };
 
   // ---------- 1. Inactieve leden ----------
